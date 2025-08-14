@@ -1,0 +1,22 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: profile-manager-api
+  namespace: default
+spec:
+  template:
+    spec:
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT_ID/newust/profile-manager-api:latest
+          env:
+            - name: MONGODB_URL
+              value: $(MONGODB_URL)
+            - name: REDIS_URL
+              value: $(REDIS_URL)
+            - name: RABBITMQ_URL
+              value: $(RABBITMQ_URL)
+          ports:
+            - containerPort: 8000
+      containerConcurrency: 80
+      timeoutSeconds: 300
+

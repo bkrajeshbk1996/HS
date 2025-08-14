@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: hs-shared
+Version: 0.1.0
+Summary: Shared libraries for HS backend services (auth, config, db, utils)
+Author: HS Team
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+
+# hs-shared
+
+Shared Python package for HS services. Provides auth, config, database, tenant middleware, models, and utilities.
+
+Install in editable mode during development:
+
+```bash
+python -m pip install -e backend/shared
+```
+

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Demand Created</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+        .title {
+            color: #2c3e50;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        .alert {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .demand-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .info-row {
+            display: flex;
+            margin-bottom: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            font-weight: bold;
+            width: 150px;
+            color: #495057;
+        }
+        .info-value {
+            flex: 1;
+            color: #212529;
+        }
+        .priority-high {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .priority-medium {
+            color: #fd7e14;
+            font-weight: bold;
+        }
+        .priority-low {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .status {
+            background-color: #17a2b8;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+        .button {
+            display: inline-block;
+            background-color: #1976d2;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            text-align: center;
+            color: #6c757d;
+            font-size: 12px;
+        }
+        .requirements {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .skill-tag {
+            background-color: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">{{ platform_name }}</div>
+            <h1 class="title">🎯 New Demand Created</h1>
+        </div>
+
+        <div class="alert">
+            <strong>Action Required:</strong> A new talent demand has been created and requires your attention for talent matching and allocation.
+        </div>
+
+        <div class="demand-info">
+            <h3 style="color: #2c3e50; margin-top: 0;">Demand Details</h3>
+            
+            <div class="info-row">
+                <span class="info-label">Demand ID:</span>
+                <span class="info-value"><strong>{{ demand.demand_id }}</strong></span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Title:</span>
+                <span class="info-value"><strong>{{ demand.title }}</strong></span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Description:</span>
+                <span class="info-value">{{ demand.description }}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Department:</span>
+                <span class="info-value">{{ demand.department }}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Hiring Manager:</span>
+                <span class="info-value">{{ demand.hiring_manager }}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Priority:</span>
+                <span class="info-value">
+                    <span class="priority-{{ demand.priority }}">
+                        {{ demand.priority.upper() }}
+                    </span>
+                </span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Status:</span>
+                <span class="info-value">
+                    <span class="status">{{ demand.status }}</span>
+                </span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Positions:</span>
+                <span class="info-value">{{ demand.positions_required }}</span>
+            </div>
+            
+            {% if demand.target_date %}
+            <div class="info-row">
+                <span class="info-label">Target Date:</span>
+                <span class="info-value">{{ demand.target_date.strftime('%B %d, %Y') }}</span>
+            </div>
+            {% endif %}
+            
+            {% if demand.budget_allocated %}
+            <div class="info-row">
+                <span class="info-label">Budget:</span>
+                <span class="info-value">{{ demand.currency }} {{ "{:,.2f}".format(demand.budget_allocated) }}</span>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if demand.requirements %}
+        <div class="requirements">
+            <h4 style="margin-top: 0; color: #856404;">📋 Requirements</h4>
+            
+            {% if demand.requirements.min_experience %}
+            <p><strong>Experience:</strong> 
+                {{ demand.requirements.min_experience }}
+                {% if demand.requirements.max_experience %}
+                    - {{ demand.requirements.max_experience }}
+                {% else %}
+                    +
+                {% endif %}
+                years
+            </p>
+            {% endif %}
+            
+            {% if demand.requirements.education_level %}
+            <p><strong>Education:</strong> {{ demand.requirements.education_level }}</p>
+            {% endif %}
+            
+            {% if demand.requirements.location_preference %}
+            <p><strong>Location:</strong> {{ demand.requirements.location_preference | join(', ') }}</p>
+            {% endif %}
+            
+            {% if demand.requirements.skills %}
+            <p><strong>Skills Required:</strong></p>
+            <div class="skills">
+                {% for skill in demand.requirements.skills %}
+                <span class="skill-tag">
+                    {{ skill.name }} 
+                    {% if skill.level %}({{ skill.level }}){% endif %}
+                    {% if skill.required %}*{% endif %}
+                </span>
+                {% endfor %}
+            </div>
+            <p style="font-size: 12px; color: #6c757d; margin-top: 10px;">* Required skills</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="{{ platform_url }}/demands/{{ demand.demand_id }}" class="button">
+                View Demand Details
+            </a>
+        </div>
+
+        <div style="background-color: #e3f2fd; padding: 15px; border-radius: 5px; margin: 20px 0;">
+            <h4 style="margin-top: 0; color: #1976d2;">🤖 Next Steps</h4>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li>Review the demand requirements carefully</li>
+                <li>Search for matching candidates in the talent pool</li>
+                <li>Initiate the interview scheduling process</li>
+                <li>Update demand status as candidates are processed</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>This is an automated notification from {{ platform_name }}.</p>
+            <p>If you have any questions, please contact <a href="mailto:{{ support_email }}">{{ support_email }}</a></p>
+            <p style="margin-top: 15px;">
+                <a href="{{ platform_url }}/notifications/unsubscribe">Unsubscribe</a> | 
+                <a href="{{ platform_url }}/help">Help</a> | 
+                <a href="{{ platform_url }}/contact">Contact Support</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

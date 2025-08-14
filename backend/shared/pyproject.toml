@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hs-shared"
+version = "0.1.0"
+description = "Shared libraries for HS backend services (auth, config, db, utils)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "HS Team" }]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["shared*"]
+

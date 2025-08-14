@@ -1,0 +1,22 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: originate-api
+  namespace: default
+spec:
+  template:
+    spec:
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT_ID/newust/originate-api:latest
+          env:
+            - name: DATABASE_URL
+              value: $(DATABASE_URL)
+            - name: REDIS_URL
+              value: $(REDIS_URL)
+            - name: RABBITMQ_URL
+              value: $(RABBITMQ_URL)
+          ports:
+            - containerPort: 8000
+      containerConcurrency: 80
+      timeoutSeconds: 300
+

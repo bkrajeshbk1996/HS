@@ -1,0 +1,306 @@
+# NEW UST Platform - Alerting Rules
+
+groups:
+  - name: newust.api.alerts
+    rules:
+      # High API error rate
+      - alert: HighAPIErrorRate
+        expr: newust:api_error_rate_5m > 0.05
+        for: 2m
+        labels:
+          severity: warning
+          service: api
+        annotations:
+          summary: "High API error rate detected"
+          description: "API error rate is {{ $value | humanizePercentage }} for service {{ $labels.job }}"
+
+      # API response time high
+      - alert: HighAPIResponseTime
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+          service: api
+        annotations:
+          summary: "High API response time"
+          description: "95th percentile response time is {{ $value }}s for {{ $labels.job }}"
+
+      # API service down
+      - alert: APIServiceDown
+        expr: up{job=~".*-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: api
+        annotations:
+          summary: "API service is down"
+          description: "Service {{ $labels.job }} has been down for more than 1 minute"
+
+  - name: newust.database.alerts
+    rules:
+      # High database connection utilization
+      - alert: HighDatabaseConnections
+        expr: newust:db_connection_utilization > 80
+        for: 5m
+        labels:
+          severity: warning
+          service: database
+        annotations:
+          summary: "High database connection utilization"
+          description: "Database connection utilization is {{ $value }}% on {{ $labels.instance }}"
+
+      # Database down
+      - alert: DatabaseDown
+        expr: up{job="postgres-exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: database
+        annotations:
+          summary: "Database is down"
+          description: "PostgreSQL database on {{ $labels.instance }} has been down for more than 1 minute"
+
+      # High database query time
+      - alert: HighDatabaseQueryTime
+        expr: pg_stat_statements_mean_time_ms > 1000
+        for: 5m
+        labels:
+          severity: warning
+          service: database
+        annotations:
+          summary: "High database query time"
+          description: "Database query mean time is {{ $value }}ms on {{ $labels.instance }}"
+
+      # Database replication lag
+      - alert: DatabaseReplicationLag
+        expr: pg_stat_replication_lag_seconds > 60
+        for: 2m
+        labels:
+          severity: warning
+          service: database
+        annotations:
+          summary: "High database replication lag"
+          description: "Database replication lag is {{ $value }}s on {{ $labels.instance }}"
+
+  - name: newust.system.alerts
+    rules:
+      # High CPU utilization
+      - alert: HighCPUUsage
+        expr: newust:cpu_utilization > 85
+        for: 5m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "High CPU utilization"
+          description: "CPU utilization is {{ $value }}% on {{ $labels.instance }}"
+
+      # High memory utilization
+      - alert: HighMemoryUsage
+        expr: newust:memory_utilization > 90
+        for: 5m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "High memory utilization"
+          description: "Memory utilization is {{ $value }}% on {{ $labels.instance }}"
+
+      # Low disk space
+      - alert: LowDiskSpace
+        expr: (node_filesystem_avail_bytes / node_filesystem_size_bytes) * 100 < 10
+        for: 5m
+        labels:
+          severity: critical
+          service: system
+        annotations:
+          summary: "Low disk space"
+          description: "Disk space is {{ $value }}% on {{ $labels.instance }}"
+
+      # System load high
+      - alert: HighSystemLoad
+        expr: node_load1 > node_cpu_count * 1.5
+        for: 10m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "High system load"
+          description: "System load is {{ $value }} on {{ $labels.instance }}"
+
+  - name: newust.cache.alerts
+    rules:
+      # Redis down
+      - alert: RedisDown
+        expr: up{job="redis-exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: cache
+        annotations:
+          summary: "Redis is down"
+          description: "Redis on {{ $labels.instance }} has been down for more than 1 minute"
+
+      # High Redis memory usage
+      - alert: HighRedisMemoryUsage
+        expr: (redis_memory_used_bytes / redis_memory_max_bytes) * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+          service: cache
+        annotations:
+          summary: "High Redis memory usage"
+          description: "Redis memory usage is {{ $value }}% on {{ $labels.instance }}"
+
+      # High cache miss rate
+      - alert: HighCacheMissRate
+        expr: rate(redis_keyspace_misses_total[5m]) / rate(redis_keyspace_hits_total[5m]) > 0.5
+        for: 10m
+        labels:
+          severity: warning
+          service: cache
+        annotations:
+          summary: "High cache miss rate"
+          description: "Cache miss rate is {{ $value }} on {{ $labels.instance }}"
+
+  - name: newust.elasticsearch.alerts
+    rules:
+      # Elasticsearch cluster health
+      - alert: ElasticsearchClusterRed
+        expr: elasticsearch_cluster_health_status{color="red"} == 1
+        for: 1m
+        labels:
+          severity: critical
+          service: elasticsearch
+        annotations:
+          summary: "Elasticsearch cluster status is red"
+          description: "Elasticsearch cluster {{ $labels.cluster }} status is red"
+
+      # High Elasticsearch heap usage
+      - alert: HighElasticsearchHeapUsage
+        expr: elasticsearch_jvm_memory_used_bytes{area="heap"} / elasticsearch_jvm_memory_max_bytes{area="heap"} * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+          service: elasticsearch
+        annotations:
+          summary: "High Elasticsearch heap usage"
+          description: "Elasticsearch heap usage is {{ $value }}% on {{ $labels.instance }}"
+
+  - name: newust.rabbitmq.alerts
+    rules:
+      # RabbitMQ down
+      - alert: RabbitMQDown
+        expr: up{job="rabbitmq"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: rabbitmq
+        annotations:
+          summary: "RabbitMQ is down"
+          description: "RabbitMQ on {{ $labels.instance }} has been down for more than 1 minute"
+
+      # High RabbitMQ queue length
+      - alert: HighRabbitMQQueueLength
+        expr: rabbitmq_queue_messages > 1000
+        for: 5m
+        labels:
+          severity: warning
+          service: rabbitmq
+        annotations:
+          summary: "High RabbitMQ queue length"
+          description: "RabbitMQ queue {{ $labels.queue }} has {{ $value }} messages"
+
+      # RabbitMQ consumer lag
+      - alert: RabbitMQConsumerLag
+        expr: rate(rabbitmq_queue_messages_published_total[5m]) - rate(rabbitmq_queue_messages_delivered_total[5m]) > 100
+        for: 10m
+        labels:
+          severity: warning
+          service: rabbitmq
+        annotations:
+          summary: "RabbitMQ consumer lag detected"
+          description: "RabbitMQ queue {{ $labels.queue }} has high consumer lag"
+
+  - name: newust.business.alerts
+    rules:
+      # High demand creation rate
+      - alert: HighDemandCreationRate
+        expr: rate(demands_created_total[1h]) > 50
+        for: 5m
+        labels:
+          severity: info
+          service: business
+        annotations:
+          summary: "High demand creation rate"
+          description: "Demand creation rate is {{ $value }} per hour"
+
+      # Low matching success rate
+      - alert: LowMatchingSuccessRate
+        expr: (rate(matching_successful_total[1h]) / rate(matching_attempts_total[1h])) * 100 < 50
+        for: 15m
+        labels:
+          severity: warning
+          service: business
+        annotations:
+          summary: "Low matching success rate"
+          description: "Matching success rate is {{ $value }}%"
+
+      # High interview cancellation rate
+      - alert: HighInterviewCancellationRate
+        expr: (rate(interviews_cancelled_total[1h]) / rate(interviews_scheduled_total[1h])) * 100 > 20
+        for: 10m
+        labels:
+          severity: warning
+          service: business
+        annotations:
+          summary: "High interview cancellation rate"
+          description: "Interview cancellation rate is {{ $value }}%"
+
+  - name: newust.security.alerts
+    rules:
+      # Failed authentication attempts
+      - alert: HighFailedAuthenticationRate
+        expr: rate(auth_failed_attempts_total[5m]) > 10
+        for: 2m
+        labels:
+          severity: warning
+          service: security
+        annotations:
+          summary: "High failed authentication rate"
+          description: "Failed authentication rate is {{ $value }} per second"
+
+      # Suspicious login activity
+      - alert: SuspiciousLoginActivity
+        expr: increase(auth_failed_attempts_total[1h]) > 100
+        for: 1m
+        labels:
+          severity: critical
+          service: security
+        annotations:
+          summary: "Suspicious login activity detected"
+          description: "{{ $value }} failed login attempts in the last hour"
+
+  - name: newust.performance.alerts
+    rules:
+      # Background job processing delay
+      - alert: HighCeleryTaskDelay
+        expr: celery_task_queue_length > 100
+        for: 10m
+        labels:
+          severity: warning
+          service: performance
+        annotations:
+          summary: "High Celery task queue length"
+          description: "Celery queue {{ $labels.queue }} has {{ $value }} pending tasks"
+
+      # File storage usage
+      - alert: HighFileStorageUsage
+        expr: s3_bucket_size_bytes / s3_bucket_quota_bytes * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+          service: storage
+        annotations:
+          summary: "High file storage usage"
+          description: "File storage usage is {{ $value }}% for bucket {{ $labels.bucket }}"

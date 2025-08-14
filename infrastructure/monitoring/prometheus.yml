@@ -1,0 +1,160 @@
+# Prometheus configuration for NEW UST Platform
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'newust-platform'
+    environment: 'production'
+
+rule_files:
+  - "/etc/prometheus/rules/*.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          - alertmanager:9093
+
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # API Gateway monitoring
+  - job_name: 'kong-gateway'
+    static_configs:
+      - targets: ['api-gateway:8001']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  # Backend services
+  - job_name: 'operate-i-api'
+    static_configs:
+      - targets: ['operate-i-api:8000']
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+    scrape_timeout: 10s
+
+  - job_name: 'originate-api'
+    static_configs:
+      - targets: ['originate-api:8000']
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+
+  - job_name: 'profile-manager-api'
+    static_configs:
+      - targets: ['profile-manager-api:8000']
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+
+  - job_name: 'operate-external-api'
+    static_configs:
+      - targets: ['operate-external-api:8000']
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+
+  - job_name: 'admin-api'
+    static_configs:
+      - targets: ['admin-api:8000']
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+
+  # Database monitoring
+  - job_name: 'postgres-exporter'
+    static_configs:
+      - targets: ['postgres-exporter:9187']
+    scrape_interval: 30s
+
+  - job_name: 'mongodb-exporter'
+    static_configs:
+      - targets: ['mongodb-exporter:9216']
+    scrape_interval: 30s
+
+  - job_name: 'elasticsearch-exporter'
+    static_configs:
+      - targets: ['elasticsearch-exporter:9114']
+    scrape_interval: 30s
+
+  - job_name: 'redis-exporter'
+    static_configs:
+      - targets: ['redis-exporter:9121']
+    scrape_interval: 30s
+
+  # Message queue monitoring
+  - job_name: 'rabbitmq'
+    static_configs:
+      - targets: ['rabbitmq:15692']
+    scrape_interval: 30s
+
+  # Application performance monitoring
+  - job_name: 'celery-exporter'
+    static_configs:
+      - targets: ['celery-exporter:9540']
+    scrape_interval: 15s
+
+  # System monitoring
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['node-exporter:9100']
+    scrape_interval: 30s
+
+  # Keycloak monitoring
+  - job_name: 'keycloak'
+    static_configs:
+      - targets: ['keycloak:8080']
+    metrics_path: '/auth/realms/newust/metrics'
+    scrape_interval: 30s
+
+  # Custom business metrics
+  - job_name: 'business-metrics'
+    static_configs:
+      - targets: ['business-metrics-exporter:8080']
+    scrape_interval: 60s
+
+  # Frontend monitoring (if enabled)
+  - job_name: 'frontend-metrics'
+    static_configs:
+      - targets: ['nginx-exporter:9113']
+    scrape_interval: 30s
+
+# Remote write for long-term storage (optional)
+remote_write:
+  - url: "http://victoria-metrics:8428/api/v1/write"
+    queue_config:
+      max_samples_per_send: 1000
+      capacity: 10000
+      max_shards: 100
+
+# Recording rules for performance optimization
+recording_rules:
+  - name: newust.rules
+    interval: 30s
+    rules:
+      # API request rate
+      - record: newust:api_request_rate_5m
+        expr: rate(http_requests_total[5m])
+      
+      # API error rate
+      - record: newust:api_error_rate_5m
+        expr: rate(http_requests_total{status=~"5.."}[5m]) / rate(http_requests_total[5m])
+      
+      # Database connection utilization
+      - record: newust:db_connection_utilization
+        expr: pg_stat_database_numbackends / pg_settings_max_connections * 100
+      
+      # Memory utilization
+      - record: newust:memory_utilization
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100
+      
+      # CPU utilization
+      - record: newust:cpu_utilization
+        expr: 100 - (avg by (instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)
+
+# Storage configuration
+storage:
+  tsdb:
+    retention.time: 30d
+    retention.size: 50GB
+    wal-compression: true

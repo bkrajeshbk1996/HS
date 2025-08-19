@@ -1,7 +1,7 @@
 # TalentVelocity - Git Ignore File
 
 # Internal sales materials - NEVER commit these to customer repos
-internal-sales-materials/
+#internal-sales-materials/
 
 # Build and package directories
 build/

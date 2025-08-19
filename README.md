@@ -1,7 +1,11 @@
-# NEW UST Hiring Platform
+# 🚀 TalentVelocity Platform
 
-## Overview
-A comprehensive, modern hiring domain suite built with cutting-edge technologies to manage the complete talent acquisition and workforce management lifecycle.
+**The Complete AI-Powered Hiring Platform for Modern Enterprises**
+
+Transform your talent acquisition with intelligent automation, real-time analytics, and seamless workflow management.
+
+## 🎯 Overview
+TalentVelocity is a comprehensive, cloud-native hiring platform built with cutting-edge technologies to manage the complete talent acquisition and workforce management lifecycle. From candidate sourcing to onboarding, our platform streamlines every step of your hiring process.
 
 ## Architecture
 

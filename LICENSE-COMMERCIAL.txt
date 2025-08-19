@@ -1,0 +1,91 @@
+TALENTVELOCITY PLATFORM - COMMERCIAL LICENSE AGREEMENT
+
+Copyright (c) 2024 TalentVelocity Platform. All rights reserved.
+
+IMPORTANT: READ THIS LICENSE AGREEMENT CAREFULLY BEFORE USING THIS SOFTWARE.
+
+BY PURCHASING, DOWNLOADING, INSTALLING, OR USING THE TALENTVELOCITY PLATFORM 
+SOFTWARE ("SOFTWARE"), YOU AGREE TO BE BOUND BY THE TERMS OF THIS AGREEMENT.
+
+1. GRANT OF LICENSE
+
+Subject to the terms and conditions of this Agreement, TalentVelocity Platform 
+grants you a non-exclusive, non-transferable license to use the Software.
+
+LICENSE TYPES:
+
+A. REGULAR LICENSE ($2,999):
+   - Use in ONE end product (website/application)
+   - End product may be sold or distributed
+   - End users are not charged for accessing the Software
+   - Suitable for: Single company use, client projects
+
+B. EXTENDED LICENSE ($7,999):
+   - Use in MULTIPLE end products
+   - End product may be sold with users charged for access
+   - Commercial distribution and resale permitted
+   - White-label usage permitted
+   - Suitable for: SaaS applications, multi-client usage
+
+2. PERMITTED USES
+
+You may:
+- Install and use the Software according to your license type
+- Modify the Software to suit your needs
+- Create derivative works based on the Software
+- Use the Software for commercial purposes
+- Integrate with third-party systems and services
+
+3. RESTRICTIONS
+
+You may NOT:
+- Redistribute the original source code (Regular License)
+- Claim authorship of the original Software
+- Remove copyright notices from the Software
+- Use the Software for illegal purposes
+- Exceed the usage limits of your license type
+
+4. SUPPORT AND UPDATES
+
+- Documentation and installation guides included
+- Email support for installation and setup issues
+- Software updates for 12 months from purchase date
+- Community forum access
+- Extended License includes priority support
+
+5. WARRANTY DISCLAIMER
+
+THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS 
+FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+
+6. LIMITATION OF LIABILITY
+
+IN NO EVENT SHALL TALENTVELOCITY PLATFORM BE LIABLE FOR ANY SPECIAL, INCIDENTAL, 
+INDIRECT, OR CONSEQUENTIAL DAMAGES WHATSOEVER ARISING OUT OF THE USE OF OR 
+INABILITY TO USE THE SOFTWARE.
+
+7. TERMINATION
+
+This license is effective until terminated. Your rights will terminate 
+automatically without notice if you fail to comply with any terms.
+
+8. GOVERNING LAW
+
+This Agreement shall be governed by and construed in accordance with the laws 
+of [Your Jurisdiction].
+
+9. CONTACT INFORMATION
+
+For licensing questions: licensing@talentvelocity.com
+For technical support: support@talentvelocity.com
+Website: https://www.talentvelocity.com
+
+---
+
+ACKNOWLEDGMENT: BY USING THIS SOFTWARE, YOU ACKNOWLEDGE THAT YOU HAVE READ 
+THIS AGREEMENT, UNDERSTAND IT, AND AGREE TO BE BOUND BY ITS TERMS.
+
+TalentVelocity Platform
+Version 1.0
+Date: 2024

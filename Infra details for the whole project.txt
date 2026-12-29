@@ -1,0 +1,75 @@
+The instance configurations for this project cover different deployment methods (Docker, Kubernetes, traditional servers) and stack components (databases, cache, message queue, storage, monitoring). Here’s what a typical full setup looks like, explained simply:
+
+***
+
+### Server Requirements
+
+- Linux OS: Ubuntu 20.04+, CentOS 8, or RHEL 8[1][2]
+- CPU: 8 cores minimum[1]
+- RAM: 16GB minimum (32GB recommended for production)[1]
+- Storage: 100GB SSD[1]
+- Network: 1 Gbps connection[1]
+
+***
+
+### Major Service Instances
+
+| Component              | Typical Instance Type/Resources                           | Purpose                                      |
+|------------------------|----------------------------------------------------------|----------------------------------------------|
+| Backend API servers    | Docker containers or pods (2+ replicas recommended) [1][3] | Operate-I, Originate, Profile, Admin, etc.   |
+| Frontend UI            | Docker containers (React apps, 1+ per module) [3]   | Web interfaces for business modules          |
+| Postgres Database      | Dedicated instance or managed service, e.g. db.t3.large (100GB+) [1][3] | Main relational storage                      |
+| MongoDB                | Dedicated container or managed instance (sharded optional) [3][4] | Document and profile data                    |
+| Redis Cache            | Dedicated container or managed Redis (single or cluster mode) [3][4] | Caching and rate limiting                    |
+| RabbitMQ               | Dedicated container, clustering optional [3]         | Message queue for background processing      |
+| MinIO                  | Containerized S3-compatible object storage [3]       | File and document storage                    |
+| Elasticsearch/Kibana   | Container(s) for search & log analytics [3]          | Search and monitoring                        |
+| Prometheus/Grafana     | Container(s) [3]                                     | Monitoring and dashboards                    |
+| Kong API Gateway       | Containerized, no DB mode [3]                        | Centralized API management                   |
+| Keycloak               | Containerized [3]                                    | SSO and authentication                       |
+
+***
+
+### Application Container Environment
+
+Each service runs in its own Docker container or Kubernetes pod. Example containers and ports :[3]
+- operate-i-api (8001)
+- originate-api (8002)
+- profile-manager-api (8003)
+- operate-external-api (8004)
+- admin-api (8005)
+- integration-api (8006)
+- matching frontend-UI containers on ports 3001–3005
+- Supporting infrastructure: postgres (5432), mongodb (27017), redis (6379), rabbitmq (5672), minio (9000), etc.
+
+***
+
+### Scaling and High Availability
+
+- Most backend and frontend services: minimum 2 replicas with automatic scaling (e.g., in Kubernetes, 2–10 pods per deployment)[1]
+- Database: May deploy primary + read replicas for scaling reads[3][1]
+- Caching tier: Redis clusters or pools for higher concurrency[4][1]
+
+***
+
+### Monitoring and Backup
+
+- Monitoring: Prometheus, Grafana and ELK stack; each as a dedicated container/service[3][1]
+- Automated daily database and weekly application backups[1]
+
+***
+
+### Dev/Testing (Lower Resource Example)
+
+- 8GB RAM, 8 CPU cores, 20–50GB disk space
+- All components run as Docker containers (single machine possible for testing)[2][5]
+
+***
+
+This setup ensures the platform is highly scalable and production-grade, supporting both traditional server and modern cloud/Kubernetes deployments.[5][2][4][3][1]
+
+[1](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/100549276/fe821f4f-6a71-4939-9a81-da8486c0755b/DEPLOYMENT-GUIDE.md)
+[2](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/100549276/e9b7bd4c-59a8-4f3a-a345-75d1d9c31424/INSTALLATION-GUIDE.md)
+[3](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/100549276/043bced9-f332-4bfd-86e6-c4289ed5e431/docker-compose.yml)
+[4](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/100549276/505c50ab-9b50-4f65-9a6c-a0bc64c02659/OPTIMIZED_ARCHITECTURE.md)
+[5](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/100549276/c8661a5b-c21c-4e0b-a29a-f7734b418df3/DEPLOYMENT_SUMMARY.md)
